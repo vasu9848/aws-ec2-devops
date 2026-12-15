@@ -1,9 +1,26 @@
 provider "aws" {
-  region = "ap-southeast-2"
+   region = "ap-southeast-2"  
 }
 
-module "ec2_creation" {
-  source = "./modules/ec2_creation"
-  ami_value = "ami-0fb109369e91ab408"
-  instance_type_value = "t3.micro"
+resource "aws_s3_bucket" "my_bucket" {
+  bucket = "vasu-s3-9848"
+
+  tags = {
+    Name        = "My bucket"
+  }
+}
+
+resource "aws_dynamodb_table" "terraform-lock" {
+  name         = "terraform-lock"
+  billing_mode = "PAY_PER_REQUEST"
+  hash_key     = "LockID"
+
+  attribute {
+    name = "LockID"
+    type = "S"
+  }
+
+  tags = {
+    Name        = "My table"
+  }
 }
