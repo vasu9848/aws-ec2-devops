@@ -61,7 +61,6 @@ jobs:
   terraform:
     name: Terraform Deployment
     runs-on: ubuntu-latest
-    environment: Development
 
     defaults:
       run:
