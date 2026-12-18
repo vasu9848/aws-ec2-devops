@@ -11,8 +11,17 @@ terraform {
   }
 }
 
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
+    }
+  }
+}
+
 resource "aws_instance" "test_instance" {
-    ami = var.ami_id
-    instance_type = "t3.micro"
+  ami           = var.ami_id
+  instance_type = "t3.micro"
 }
 
