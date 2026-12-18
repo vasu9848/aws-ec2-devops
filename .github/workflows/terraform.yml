@@ -77,13 +77,14 @@ jobs:
           echo "Repository: $GITHUB_REPOSITORY"
           echo "Ref: $GITHUB_REF"
           echo "Event: $GITHUB_EVENT_NAME"
+          
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-to-assume: arn:aws:iam::312527860582:role/GitHub-Terraform-Role
           aws-region: ap-south-2
           role-session-name: GitHubActions
-          debug-logging: true
+          
       # Configure AWS using OIDC
       #- name: Configure AWS Credentials
       #  uses: aws-actions/configure-aws-credentials@v4
